@@ -1,6 +1,8 @@
 package com.habittracker.app.data.repository
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
 
 class HabitRepository {
 
@@ -11,6 +13,9 @@ class HabitRepository {
     }
 
     suspend fun getHabits(): List<String> {
-        return habits.toList()
+        val result = withContext(Dispatchers.IO) {
+             habits.toList()
+        }
+        return result
     }
 }

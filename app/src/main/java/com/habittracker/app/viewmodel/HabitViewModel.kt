@@ -23,7 +23,7 @@ class HabitViewModel(
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
     private val _isAdding = MutableStateFlow(false)
-    val isAdding: StateFlow<Boolean> = _isLoading.asStateFlow()
+    val isAdding: StateFlow<Boolean> = _isAdding.asStateFlow()
     fun increment() {
         savedStateHandle["count"] = count.value + 1
     }
